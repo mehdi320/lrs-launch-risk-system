@@ -1235,7 +1235,7 @@ def get_history_entry(url: str = "", timestamp: str = ""):
 
 
 # ══════════════════════════════════════════════════════════════
-# ── Ressources : Ads Library / Changelog / Benchmark / Swipe Files ──
+# ── Ressources : Ads Library / Changelog / Swipe Files ──
 # ══════════════════════════════════════════════════════════════
 
 def _resources():
@@ -1250,26 +1250,6 @@ def get_ads_library():
 @app.get("/api/resources/changelog")
 def get_changelog():
     return {"versions": _resources().CHANGELOG_VERSIONS}
-
-
-@app.get("/api/resources/benchmark")
-def get_benchmark():
-    res = _resources()
-    return {"intro": res.BENCHMARK_INTRO, "stats": res.BENCHMARK_STATS}
-
-
-@app.get("/api/resources/benchmark/pdf")
-def get_benchmark_pdf():
-    path = os.path.join(_BASE_DIR, "assets", "LRS_Benchmark_Report_2025.pdf")
-    if os.path.exists(path):
-        return FileResponse(path, media_type="application/pdf", filename="LRS_Benchmark_Report_2025.pdf")
-    try:
-        from generate_benchmark_report import generate as gen_benchmark
-        pdf_bytes = gen_benchmark()
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=tr(f"Rapport temporairement indisponible : {e}", f"Report temporarily unavailable: {e}"))
-    return Response(content=pdf_bytes, media_type="application/pdf",
-                     headers={"Content-Disposition": "attachment; filename=LRS_Benchmark_Report_2025.pdf"})
 
 
 @app.get("/api/swipefiles")

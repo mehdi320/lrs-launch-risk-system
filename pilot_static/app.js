@@ -2329,13 +2329,12 @@ function saveChecklistState(state) {
 }
 
 // ══════════════════════════════════════════════════════════
-// ── Ressources : Checklist / Ads Library / Swipe Files / Benchmark / Changelog ──
+// ── Ressources : Checklist / Ads Library / Swipe Files / Changelog ──
 // ══════════════════════════════════════════════════════════
 const RESSOURCES_SUBVIEWS = {
   checklist: { label: 'Checklist', render: renderChecklistShell },
   adslibrary: { label: 'Ads Library', render: loadAdsLibrary },
   swipefiles: { label: 'Swipe Files', render: loadSwipeFiles },
-  benchmark: { label: 'Benchmark', render: loadBenchmark },
   changelog: { label: 'Changelog', render: loadChangelog },
 };
 
@@ -2631,37 +2630,6 @@ function renderSwipeFiles(swipes) {
       }
     });
   });
-}
-
-// ── Benchmark ─────────────────────────────────────────────────
-async function loadBenchmark() {
-  $('#ressourcesSubContent').innerHTML = `<div class="empty-dash"><div class="emoji">⏳</div><div class="title">${t("Chargement…")}</div></div>`;
-  try {
-    const res = await fetch('/api/resources/benchmark');
-    const data = await res.json();
-    renderBenchmark(data);
-  } catch (err) {
-    $('#ressourcesSubContent').innerHTML = `<div class="error-box" style="display:block">${t("Erreur : ")}${escapeHtml(err.message)}</div>`;
-  }
-}
-
-function renderBenchmark(data) {
-  $('#ressourcesSubContent').innerHTML = `
-    <div class="card fade-up">
-      <h2 style="font-size:17px;font-weight:700;margin:0 0 6px">${t("📊 Rapport Benchmark — État des Landing Pages 2025")}</h2>
-      <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;margin:0 0 18px">${escapeHtml(data.intro)}</p>
-      <a href="/api/resources/benchmark/pdf" class="cta" style="display:block">${t("⬇️ Télécharger le rapport PDF")}</a>
-    </div>
-    <div class="kpi-grid fade-up" style="margin-top:20px">
-      ${data.stats.map(s => `
-        <div class="kpi-card">
-          <div class="kpi-label">${escapeHtml(s.label)}</div>
-          <div class="kpi-val" style="font-size:22px">${escapeHtml(s.value)}</div>
-          <div class="kpi-sub">${escapeHtml(s.sub)}</div>
-        </div>
-      `).join('')}
-    </div>
-  `;
 }
 
 // ── Changelog ─────────────────────────────────────────────────

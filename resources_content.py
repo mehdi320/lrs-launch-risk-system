@@ -552,7 +552,6 @@ CHANGELOG_VERSIONS = [
         "🆕 Mode Comparaison : auditer 2 URLs côte à côte",
         "🆕 Mode Avant/Après : comparer un audit avec un précédent",
         "🆕 Changelog intégré dans l'app",
-        "🆕 Benchmark Report 2025 (PDF téléchargeable — valeur €27-47)",
     ]},
     {"version": "V2.3", "items": [
         "🆕 Historique persistant (JSON) — survit au refresh de page",
@@ -587,17 +586,4 @@ CHANGELOG_VERSIONS = [
         "✅ Gate accès par mot de passe",
         "✅ Deploy Streamlit Cloud",
     ]},
-]
-
-BENCHMARK_INTRO = (
-    "Scores moyens par niche (Ecom, SaaS, Lead Gen, Coaching…), top 10 erreurs de landing pages, "
-    "anatomie d'une page parfaite (18+/20 LRS Score), 6 Quick Wins applicables en moins d'1h, "
-    "benchmarks CVR par secteur, top 5 hooks qui convertissent en 2025, roadmap 30 jours pour "
-    "passer de 10 à 18/20."
-)
-
-BENCHMARK_STATS = [
-    {"label": "Score moyen Ecom", "value": "11.2 / 20", "sub": "-1.8 vs SaaS · basé sur 200+ audits LRS"},
-    {"label": "Erreur #1", "value": "Hook générique", "sub": "présente dans 78% des pages · fix : promesse spécifique + chiffre"},
-    {"label": "Uplift CVR moyen", "value": "+2.1 pts", "sub": "après quick wins · sur pages auditées LRS ≥ 12/20"},
 ]

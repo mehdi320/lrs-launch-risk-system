@@ -299,8 +299,6 @@ const I18N_EN = {
   "Ils s'ajoutent automatiquement après chaque audit, ou manuellement ci-dessus.": "They're added automatically after each audit, or by hand above.",
   "Le texte est vide.": "The text is empty.",
   "Supprimer ce swipe file": "Delete this swipe file",
-  "📊 Rapport Benchmark — État des Landing Pages 2025": "📊 Benchmark Report — State of Landing Pages 2025",
-  "⬇️ Télécharger le rapport PDF": "⬇️ Download the PDF report",
   "Angles rapides": "Quick angles",
   "Studio avancé (Claude)": "Advanced studio (Claude)",
   "Génère rapidement 3 angles, 5 hooks, 3 variantes de pub et un script UGC — via Claude, sans landing page requise.": "Quickly generate 3 angles, 5 hooks, 3 ad variants and a UGC script, via Claude, no landing page needed.",

@@ -280,7 +280,7 @@ export default function VentePage() {
               "Ads Library organized by platform (Meta, TikTok, Google), funnel type, and copywriting approach",
               "Private Swipe Files: your best-scoring headlines, hooks, and CTAs, reusable from one audit to the next",
               "Detection of recurring patterns across your successful audits",
-              "2025 Benchmark Report and a built-in pre-launch checklist",
+              "Built-in pre-launch checklist",
             ]}
           />
 
